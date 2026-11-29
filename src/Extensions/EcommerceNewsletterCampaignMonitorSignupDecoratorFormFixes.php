@@ -5,7 +5,6 @@ namespace Sunnysideup\EcommerceNewsletterCampaignMonitor\Extensions;
 use Sunnysideup\Ecommerce\Forms\OrderFormAddress;
 use Sunnysideup\CampaignMonitor\CampaignMonitorSignupPage;
 use SilverStripe\Core\Config\Config;
-use SilverStripe\Core\Convert;
 use SilverStripe\Core\Extension;
 use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\CompositeField;
@@ -126,38 +125,22 @@ class EcommerceNewsletterCampaignMonitorSignupDecoratorFormFixes extends Extensi
                 $member = Security::getCurrentUser();
                 if (! $member) {
                     $myEmail = $data['Email'] ?? random_int(0, mt_getrandmax());
-                    //$memberAlreadyLoggedIn = false;
-                    $existingMember = Member::get()->filter(['Email' => Convert::raw2sql($myEmail)])->First();
-                    //if($isSubscribe && $existingMember){
-                    //$form->addErrorMessage('Email', _t("CAMPAIGNMONITORSIGNUPPAGE.EMAIL_EXISTS", "This email is already in use. Please log in for this email or try another email address."), 'warning');
-                    //$this->redirectBack();
-                    //return;
-                    //}
-                    $member = $existingMember;
-                    if (! $member) {
-                        $newlyCreatedMember = true;
-                        $member = Member::create();
+                    $existingMember = Member::get()->filter(['Email' => (string) $myEmail])->First();
+                    if ($existingMember) {
+                        // The email address typed in at the checkout has not been verified.
+                        // We never change the newsletter settings of an existing customer for somebody who has not logged in,
+                        // otherwise anyone can (un)subscribe a customer, or change their details, by typing in their email address.
+                        return;
                     }
-                }
 
-                //logged in: if the member already as someone else then you can't sign up.
-                //$memberAlreadyLoggedIn = true;
-                //$existingMember = Member::get()
-                //    ->filter(array("Email" => Convert::raw2sql($data["CampaignMonitorEmail"])))
-                //    ->exclude(array("ID" => $member->ID))
-                //    ->First();
-                //if($isSubscribe && $existingMember) {
-                //$form->addErrorMessage('CampaignMonitorEmail', _t("CAMPAIGNMONITORSIGNUPPAGE.EMAIL_EXISTS", "This email is already in use by someone else. Please log in for this email or try another email address."), 'warning');
-                //$this->redirectBack();
-                //return;
-                //}
+                    $newlyCreatedMember = true;
+                    $member = Member::create();
+                }
 
                 //if this is a new member then we save the member
                 if ($isSubscribe && $newlyCreatedMember) {
                     $form->saveInto($member);
-                    $member->Email = Convert::raw2sql($data['Email']);
-                    //$member->SetPassword = true;
-                    //$member->Password = Member::create_new_password();
+                    $member->Email = $data['Email'];
                     $member->write();
                 }
 
