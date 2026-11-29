@@ -2,24 +2,24 @@
 
 namespace Sunnysideup\EcommerceNewsletterCampaignMonitor\Extensions;
 
+use SilverStripe\Core\Extension;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\LiteralField;
 use SilverStripe\Forms\TextField;
-use SilverStripe\ORM\DataExtension;
 use Sunnysideup\CampaignMonitor\CampaignMonitorSignupPage;
 
 /**
  * Class \Sunnysideup\EcommerceNewsletterCampaignMonitor\Extensions\EcommerceNewsletterCampaignMonitorSignupDecoratorConfigFixes
  *
- * @property \Sunnysideup\Ecommerce\Model\Config\EcommerceDBConfig|\Sunnysideup\EcommerceNewsletterCampaignMonitor\Extensions\EcommerceNewsletterCampaignMonitorSignupDecoratorConfigFixes $owner
+ * @property \Sunnysideup\Ecommerce\Model\Config\EcommerceDBConfig|EcommerceNewsletterCampaignMonitorSignupDecoratorConfigFixes $owner
  * @property string $CampaignMonitorSignupHeader
  * @property string $CampaignMonitorSignupIntro
  * @property string $CampaignMonitorSignupLabel
  * @property int $CampaignMonitorSignupPageID
  * @method \Sunnysideup\CampaignMonitor\CampaignMonitorSignupPage CampaignMonitorSignupPage()
  */
-class EcommerceNewsletterCampaignMonitorSignupDecoratorConfigFixes extends DataExtension
+class EcommerceNewsletterCampaignMonitorSignupDecoratorConfigFixes extends Extension
 {
     private static $db = [
         'CampaignMonitorSignupHeader' => 'Varchar(50)',

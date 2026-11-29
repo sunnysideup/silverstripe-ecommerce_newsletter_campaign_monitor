@@ -2,9 +2,7 @@
 
 namespace Sunnysideup\EcommerceNewsletterCampaignMonitor\Extensions;
 
-use SilverStripe\Control\Email\Email;
 use SilverStripe\Core\Config\Config;
-use SilverStripe\Core\Convert;
 use SilverStripe\Core\Extension;
 use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\CompositeField;
@@ -23,7 +21,7 @@ use Sunnysideup\Ecommerce\Model\Order;
 /**
  * Class \Sunnysideup\EcommerceNewsletterCampaignMonitor\Extensions\EcommerceNewsletterCampaignMonitorSignupDecoratorFormFixes
  *
- * @property \Sunnysideup\Ecommerce\Forms\OrderFormAddress|\Sunnysideup\EcommerceNewsletterCampaignMonitor\Extensions\EcommerceNewsletterCampaignMonitorSignupDecoratorFormFixes $owner
+ * @property \Sunnysideup\Ecommerce\Forms\OrderFormAddress|EcommerceNewsletterCampaignMonitorSignupDecoratorFormFixes $owner
  */
 class EcommerceNewsletterCampaignMonitorSignupDecoratorFormFixes extends Extension
 {
@@ -120,7 +118,7 @@ class EcommerceNewsletterCampaignMonitorSignupDecoratorFormFixes extends Extensi
                     $isSubscribe = isset($data['SubscribeChoice']) && 'Subscribe' === $data['SubscribeChoice'];
                     $member = Security::getCurrentUser();
                     if (! $member) {
-                        $myEmail = $data['Email'] ?? rand();
+                        $myEmail = $data['Email'] ?? random_int(0, mt_getrandmax());
                         //$memberAlreadyLoggedIn = false;
                         $existingMember = Member::get()->filter(['Email' => (string) $myEmail])->First();
                         //if($isSubscribe && $existingMember){
